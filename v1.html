@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BREW LAB — Precision Coffee</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0c0c0c;
+      --white: #f8f8f6;
+      --gray-100: #efefed;
+      --gray-200: #dededd;
+      --gray-400: #9a9a98;
+      --gray-600: #555553;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 48px;
+      background: var(--white);
+      border-bottom: 1px solid var(--black);
+    }
+
+    .wordmark {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--gray-400); }
+
+    .nav-clock {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--gray-400);
+      min-width: 70px;
+      text-align: right;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 68px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .hero-left {
+      padding: 72px 48px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--black);
+    }
+
+    .hero-tag {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(72px, 9.5vw, 136px);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      max-width: 340px;
+      border-top: 1px solid var(--black);
+      padding-top: 28px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .hero-meta-cell {
+      padding: 20px 0;
+      border-top: 1px solid var(--black);
+    }
+
+    .hero-meta-cell:nth-child(odd) {
+      padding-right: 24px;
+      border-right: 1px solid var(--gray-200);
+      margin-right: 24px;
+    }
+
+    .meta-label {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.12);
+      display: block;
+      transition: transform 8s ease;
+    }
+
+    .hero-right:hover img { transform: scale(1.04); }
+
+    .hero-img-tag {
+      position: absolute;
+      bottom: 32px;
+      right: 28px;
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      animation: scroll-ticker 28s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0 56px;
+    }
+
+    .ticker-item::after {
+      content: '·';
+      margin-left: 56px;
+      opacity: 0.4;
+    }
+
+    @keyframes scroll-ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { border-bottom: 1px solid var(--black); }
+
+    /* ─── PHILOSOPHY ─── */
+    .philosophy {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+    }
+
+    .phil-sidebar {
+      padding: 64px 40px;
+      border-right: 1px solid var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-index {
+      font-family: 'Courier New', monospace;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gray-200);
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .phil-body {
+      padding: 64px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .phil-body h2 {
+      font-size: clamp(36px, 4.5vw, 62px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .phil-body p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.85;
+      max-width: 560px;
+    }
+
+    /* ─── MENU ─── */
+    .menu-header {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr 120px;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .menu-header-cell {
+      padding: 18px 32px;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-right: 1px solid var(--black);
+    }
+
+    .menu-header-cell:last-child { border-right: none; }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr 120px;
+      border-bottom: 1px solid var(--gray-200);
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .menu-row:last-child { border-bottom: none; }
+
+    .menu-row:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .menu-row:hover .menu-cell-sub,
+    .menu-row:hover .menu-id {
+      color: var(--gray-400);
+    }
+
+    .menu-cell {
+      padding: 32px;
+      border-right: 1px solid var(--black);
+    }
+
+    .menu-cell:last-child { border-right: none; }
+
+    .menu-id {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .menu-name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .menu-cell-sub {
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    .menu-param {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+    }
+
+    .menu-price {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ─── SPLIT PANEL ─── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 580px;
+    }
+
+    .split-image {
+      overflow: hidden;
+      border-right: 1px solid var(--black);
+    }
+
+    .split-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      transition: transform 0.7s ease;
+    }
+
+    .split-image:hover img { transform: scale(1.04); }
+
+    .split-content {
+      padding: 72px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .split-content h2 {
+      font-size: clamp(44px, 5.5vw, 80px);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .split-tag {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .data-cell {
+      padding: 24px 0;
+      border-top: 1px solid var(--black);
+    }
+
+    .data-cell:nth-child(odd) {
+      padding-right: 32px;
+      border-right: 1px solid var(--gray-200);
+      margin-right: 32px;
+    }
+
+    .data-label {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .data-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ─── PROCESS ─── */
+    .process-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .process-step {
+      padding: 56px 40px;
+      border-right: 1px solid var(--black);
+    }
+
+    .process-step:last-child { border-right: none; }
+
+    .step-num {
+      font-family: 'Courier New', monospace;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--gray-200);
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+
+    .step-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.75;
+    }
+
+    /* ─── CTA ─── */
+    .cta-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+    }
+
+    .cta-left {
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--black);
+    }
+
+    .cta-left h2 {
+      font-size: clamp(48px, 6.5vw, 96px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 18px 52px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--gray-600); }
+
+    .btn-ghost {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gray-400);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .btn-ghost:hover { color: var(--black); }
+
+    .cta-right {
+      overflow: hidden;
+    }
+
+    .cta-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1);
+      transition: transform 0.7s ease;
+    }
+
+    .cta-right:hover img { transform: scale(1.04); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--black);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .footer-col {
+      padding: 48px 40px;
+      border-right: 1px solid var(--black);
+    }
+
+    .footer-col:last-child { border-right: none; }
+
+    .footer-col-label {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-col p, .footer-col address {
+      font-size: 12px;
+      font-style: normal;
+      line-height: 2;
+      color: var(--gray-600);
+    }
+
+    .footer-col a {
+      color: var(--gray-600);
+      text-decoration: none;
+    }
+
+    .footer-col a:hover { color: var(--black); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      border-top: 1px solid var(--black);
+    }
+
+    .footer-bottom span {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gray-400);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .status-dot.open { background: #2a2a2a; }
+
+    /* ─── REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 55vw; }
+      .hero-left { padding: 48px 24px; border-right: none; }
+
+      .philosophy { grid-template-columns: 1fr; }
+      .phil-sidebar { border-right: none; border-bottom: 1px solid var(--black); padding: 40px 24px; flex-direction: row; align-items: center; }
+      .phil-body { padding: 40px 24px; }
+
+      .menu-header,
+      .menu-row { grid-template-columns: 1fr 1fr; }
+      .menu-header-cell:nth-child(3),
+      .menu-header-cell:nth-child(4),
+      .menu-cell:nth-child(3),
+      .menu-cell:nth-child(4) { display: none; }
+
+      .split { grid-template-columns: 1fr; }
+      .split-image { height: 55vw; border-right: none; }
+      .split-content { padding: 48px 24px; }
+
+      .process-strip { grid-template-columns: 1fr 1fr; }
+      .process-step:nth-child(2) { border-right: none; }
+      .process-step:nth-child(3) { border-right: 1px solid var(--black); }
+
+      .cta-block { grid-template-columns: 1fr; }
+      .cta-left { border-right: none; padding: 64px 24px; }
+      .cta-right { height: 55vw; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-col:nth-child(2) { border-right: none; }
+      .footer-col:nth-child(3) { border-top: 1px solid var(--black); }
+      .footer-col:nth-child(4) { border-top: 1px solid var(--black); border-right: none; }
+
+      .footer-bottom { flex-direction: column; gap: 8px; padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="wordmark">Brew Lab</div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#space">Space</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-clock" id="clock">00:00:00</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">EST. 2024 &nbsp;/&nbsp; BKK-001 &nbsp;/&nbsp; Precision Coffee</p>
+
+      <div>
+        <h1 class="hero-title">
+          <em>BREW</em>
+          <em>LAB</em>
+        </h1>
+        <p class="hero-subtitle" style="margin-top: 40px;">
+          Coffee distilled to its essential variables. Nothing decorative.
+          Nothing approximate. Every cup a controlled result.
+        </p>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-meta-cell">
+          <p class="meta-label">Concept</p>
+          <p class="meta-value">Precision Coffee</p>
+        </div>
+        <div class="hero-meta-cell">
+          <p class="meta-label">Method</p>
+          <p class="meta-value">Single Origin</p>
+        </div>
+        <div class="hero-meta-cell">
+          <p class="meta-label">Location</p>
+          <p class="meta-value">Bangkok, TH</p>
+        </div>
+        <div class="hero-meta-cell">
+          <p class="meta-label">Extraction</p>
+          <p class="meta-value">18g / 36g / 27s</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="https://picsum.photos/seed/darkespressobar/900/1100" alt="Brew Lab">
+      <span class="hero-img-tag">BL-HERO-001</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track" id="ticker">
+      <span class="ticker-item">Single Origin</span>
+      <span class="ticker-item">Precision Extraction</span>
+      <span class="ticker-item">93°C / 9 bar</span>
+      <span class="ticker-item">Minimal · Deliberate · Pure</span>
+      <span class="ticker-item">18g in — 36g out</span>
+      <span class="ticker-item">Roasted Weekly</span>
+      <span class="ticker-item">Brew Lab Bangkok</span>
+      <span class="ticker-item">Single Origin</span>
+      <span class="ticker-item">Precision Extraction</span>
+      <span class="ticker-item">93°C / 9 bar</span>
+      <span class="ticker-item">Minimal · Deliberate · Pure</span>
+      <span class="ticker-item">18g in — 36g out</span>
+      <span class="ticker-item">Roasted Weekly</span>
+      <span class="ticker-item">Brew Lab Bangkok</span>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy" id="about">
+    <div class="phil-sidebar">
+      <div class="section-index">01</div>
+      <div class="section-label">Philosophy</div>
+    </div>
+    <div class="phil-body">
+      <h2 class="reveal">Coffee is a<br>discipline,<br>not a drink.</h2>
+      <p class="reveal">
+        Every variable matters: water temperature, grind size, contact time, dose.
+        At Brew Lab, each cup is a controlled experiment — repeatable, measurable,
+        traceable. We have stripped away everything that doesn't belong.
+        What remains is the coffee itself, and the rigour to make it correctly.
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="menu-header">
+      <div class="menu-header-cell" id="menu-index-cell">02 / Specimens</div>
+      <div class="menu-header-cell">Description</div>
+      <div class="menu-header-cell">Parameters</div>
+      <div class="menu-header-cell">—</div>
+    </div>
+
+    <div class="menu-row reveal" data-id="BL-001">
+      <div class="menu-cell">
+        <p class="menu-id">BL-001</p>
+        <p class="menu-name">Espresso</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-cell-sub">The foundational formula. 18g in, 36g out. Nothing added, nothing concealed. Pure extraction.</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-param">93°C / 9 bar / 27s</p>
+      </div>
+      <div class="menu-cell" style="display:flex;align-items:center;">
+        <p class="menu-price">80฿</p>
+      </div>
+    </div>
+
+    <div class="menu-row reveal" data-id="BL-002">
+      <div class="menu-cell">
+        <p class="menu-id">BL-002</p>
+        <p class="menu-name">Pour Over</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-cell-sub">Manual immersion. 30s bloom. 3:30 total draw-down. Transparency in every sip.</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-param">94°C / gravity / 1:16</p>
+      </div>
+      <div class="menu-cell" style="display:flex;align-items:center;">
+        <p class="menu-price">95฿</p>
+      </div>
+    </div>
+
+    <div class="menu-row reveal" data-id="BL-003">
+      <div class="menu-cell">
+        <p class="menu-id">BL-003</p>
+        <p class="menu-name">Flat White</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-cell-sub">Double ristretto base. Microfoam at 60°C. Milk as texture, not volume — ratio 1:3.</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-param">60°C / 1:3 / 160ml</p>
+      </div>
+      <div class="menu-cell" style="display:flex;align-items:center;">
+        <p class="menu-price">90฿</p>
+      </div>
+    </div>
+
+    <div class="menu-row reveal" data-id="BL-004">
+      <div class="menu-cell">
+        <p class="menu-id">BL-004</p>
+        <p class="menu-name">Cold Brew</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-cell-sub">20 hours. 4°C. Time as the sole extraction variable. Low acid, clean finish.</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-param">4°C / 20hr / 1:8</p>
+      </div>
+      <div class="menu-cell" style="display:flex;align-items:center;">
+        <p class="menu-price">95฿</p>
+      </div>
+    </div>
+
+    <div class="menu-row reveal" data-id="BL-005">
+      <div class="menu-cell">
+        <p class="menu-id">BL-005</p>
+        <p class="menu-name">Cortado</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-cell-sub">Equal parts espresso and warm milk. The most honest balance on the menu.</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-param">65°C / 1:1 / 100ml</p>
+      </div>
+      <div class="menu-cell" style="display:flex;align-items:center;">
+        <p class="menu-price">85฿</p>
+      </div>
+    </div>
+
+    <div class="menu-row reveal" data-id="BL-006">
+      <div class="menu-cell">
+        <p class="menu-id">BL-006</p>
+        <p class="menu-name">Batch Brew</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-cell-sub">Dialled daily. Consistent extraction at volume, without compromise. Refill available.</p>
+      </div>
+      <div class="menu-cell">
+        <p class="menu-param">92°C / 1:15 / 250ml</p>
+      </div>
+      <div class="menu-cell" style="display:flex;align-items:center;">
+        <p class="menu-price">70฿</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section class="split" id="space">
+    <div class="split-image">
+      <img src="https://picsum.photos/seed/minimalcafeinterior/800/700" alt="Brew Lab Interior">
+    </div>
+    <div class="split-content">
+      <div>
+        <p class="split-tag" style="margin-bottom: 32px;">03 / The Space</p>
+        <h2 class="reveal">BUILT<br>FOR<br>FOCUS.</h2>
+      </div>
+      <div class="data-grid">
+        <div class="data-cell reveal">
+          <p class="data-label">Capacity</p>
+          <p class="data-value">24 seats</p>
+        </div>
+        <div class="data-cell reveal">
+          <p class="data-label">Noise policy</p>
+          <p class="data-value">Ambient only</p>
+        </div>
+        <div class="data-cell reveal">
+          <p class="data-label">Materials</p>
+          <p class="data-value">White / Black / Concrete</p>
+        </div>
+        <div class="data-cell reveal">
+          <p class="data-label">Wifi</p>
+          <p class="data-value">Available, no password</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-strip" id="method">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-name">Source</h3>
+      <p class="step-desc">Single-origin lots selected by SCA cup score ≥84. Direct relationships with farms in Ethiopia, Colombia, and Northern Thailand.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <h3 class="step-name">Roast</h3>
+      <p class="step-desc">Light to medium profiles only. Roasted in 5kg batches weekly. Minimum 7-day rest before service. Roast date printed on every bag.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <h3 class="step-name">Dial</h3>
+      <p class="step-desc">Grind adjusted every morning. Each espresso dialled to ±0.5g dose and ±1s extraction time. Refractometer used for TDS verification.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <h3 class="step-name">Serve</h3>
+      <p class="step-desc">Cup selected by volume requirement. Output temperature verified before handoff. Served immediately, at the correct moment — not when convenient.</p>
+    </div>
+  </section>
+
+  <!-- SECOND IMAGE SPLIT -->
+  <section class="split" style="flex-direction: row-reverse;">
+    <div class="split-content" style="border-right: 1px solid var(--black); border-left: none;">
+      <div>
+        <p class="split-tag" style="margin-bottom: 32px;">04 / The Craft</p>
+        <h2 class="reveal">EVERY<br>GRAM<br>COUNTS.</h2>
+      </div>
+      <p class="reveal" style="font-size: 14px; color: var(--gray-600); line-height: 1.8; max-width: 380px;">
+        We weigh every dose. We time every extraction. We adjust every variable
+        that can be adjusted. Not because it's complicated — but because it matters.
+      </p>
+    </div>
+    <div class="split-image" style="border-right: none;">
+      <img src="https://picsum.photos/seed/coffeescale/800/600" alt="Precision tools">
+    </div>
+  </section>
+
+  <!-- CTA / VISIT -->
+  <section class="cta-block" id="visit">
+    <div class="cta-left">
+      <p class="split-tag">05 / Visit</p>
+      <h2 class="reveal">COME<br>IN.</h2>
+      <div class="cta-actions">
+        <a href="#" class="btn-primary">Get Directions</a>
+        <a href="#" class="btn-ghost">@brewlab.bkk</a>
+      </div>
+    </div>
+    <div class="cta-right">
+      <img src="https://picsum.photos/seed/blackwhitecoffee/800/500" alt="Brew Lab">
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-col">
+        <p class="footer-col-label">Location</p>
+        <address>
+          Brew Lab<br>
+          42 Silom Road<br>
+          Bang Rak, Bangkok<br>
+          Thailand 10500
+        </address>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-label">Hours</p>
+        <p>
+          Monday: Closed<br>
+          Tue – Fri: 07:00–18:00<br>
+          Sat – Sun: 08:00–17:00
+        </p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-label">Contact</p>
+        <p>
+          <a href="mailto:hello@brewlab.th">hello@brewlab.th</a><br>
+          <a href="#">@brewlab.bkk</a><br>
+          +66 2 000 0000
+        </p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-label">About</p>
+        <p>
+          Opened 2024.<br>
+          Precision coffee lab<br>
+          in central Bangkok.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Brew Lab Co., Ltd. — All rights reserved</span>
+      <span><span class="status-dot" id="status-dot"></span><span id="status-text">Checking status…</span></span>
+    </div>
+  </footer>
+
+  <script>
+    // Live clock
+    function updateClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('clock').textContent =
+        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+      const d = now.getDay(), h = now.getHours();
+      const isOpen = d !== 1 && (
+        (d >= 2 && d <= 5) ? h >= 7 && h < 18 :
+        h >= 8 && h < 17
+      );
+      const dot = document.getElementById('status-dot');
+      const txt = document.getElementById('status-text');
+      if (dot && txt) {
+        dot.className = 'status-dot' + (isOpen ? ' open' : '');
+        txt.textContent = isOpen ? 'Currently open' : 'Currently closed';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 80}ms`;
+      observer.observe(el);
+    });
+
+    // Menu row hover — update index cell
+    const indexCell = document.getElementById('menu-index-cell');
+    document.querySelectorAll('.menu-row').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        indexCell.textContent = `02 / ${row.dataset.id}`;
+      });
+      row.addEventListener('mouseleave', () => {
+        indexCell.textContent = '02 / Specimens';
+      });
+    });
+  </script>
+
+</body>
+</html>

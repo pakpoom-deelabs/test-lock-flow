@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BREW LAB — Precision Coffee</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:   #080808;
+      --ink-2: #111111;
+      --paper: #f0ebe3;
+      --mid:   #4a4a4a;
+      --dim:   #666;
+      --rule:  rgba(240,235,227,0.12);
+      --rule-light: rgba(8,8,8,0.12);
+      --sans:  'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --mono:  'Courier New', Courier, monospace;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--ink);
+      color: var(--paper);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── STATUS BAR ─── */
+    .status-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 28px;
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(8,8,8,0.2);
+    }
+
+    .status-scroll {
+      display: flex;
+      white-space: nowrap;
+      animation: statusRun 40s linear infinite;
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .status-scroll span { margin: 0 2rem; }
+    .status-scroll .dot {
+      display: inline-block;
+      width: 5px; height: 5px;
+      background: var(--ink);
+      border-radius: 50%;
+      vertical-align: middle;
+      margin: 0 1.5rem;
+    }
+
+    @keyframes statusRun {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      position: fixed;
+      top: 28px; left: 0; right: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 3rem;
+      height: 60px;
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-meta {
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      color: var(--dim);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .header-logo {
+      font-size: 0.8125rem;
+      font-weight: 900;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: flex-end;
+    }
+
+    .header-nav a {
+      font-size: 0.5625rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover { color: var(--paper); }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding-top: 88px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-left {
+      padding: 4rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--rule);
+      min-height: calc(100vh - 88px);
+    }
+
+    .hero-ref {
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(4.5rem, 13vw, 15rem);
+      font-weight: 900;
+      line-height: 0.82;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+    }
+
+    .hero-title .t-brew {
+      display: block;
+      color: var(--paper);
+    }
+
+    .hero-title .t-lab {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--paper);
+    }
+
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+    }
+
+    .hero-blurb {
+      font-family: var(--mono);
+      font-size: 0.625rem;
+      color: var(--dim);
+      line-height: 2.2;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-decoration: none;
+      border: 1px solid rgba(240,235,227,0.4);
+      padding: 1rem 1.75rem;
+      white-space: nowrap;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .hero-btn:hover {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1) brightness(0.65);
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-coords {
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      color: rgba(240,235,227,0.5);
+      letter-spacing: 0.15em;
+      line-height: 2;
+    }
+
+    .hero-bignum {
+      font-family: var(--mono);
+      font-size: clamp(4rem, 10vw, 11rem);
+      font-weight: 900;
+      color: var(--paper);
+      opacity: 0.08;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      text-align: right;
+    }
+
+    .hero-scan-line {
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: rgba(240,235,227,0.15);
+      animation: scanLine 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanLine {
+      0%   { top: 10%; opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { top: 90%; opacity: 0; }
+    }
+
+    /* ─── TICKER STRIP ─── */
+    .ticker-strip {
+      background: var(--paper);
+      color: var(--ink);
+      overflow: hidden;
+      white-space: nowrap;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-inner {
+      display: inline-block;
+      animation: tickRun 28s linear infinite;
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    @keyframes tickRun {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── CONCEPT ─── */
+    .concept {
+      display: grid;
+      grid-template-columns: 72px 1fr 1fr;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .concept-spine {
+      border-right: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 0;
+    }
+
+    .spine-text {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mid);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .concept-copy {
+      padding: 6rem 5rem 6rem 4rem;
+      border-right: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 3rem;
+    }
+
+    .concept-heading {
+      font-size: clamp(2.75rem, 5.5vw, 6rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .concept-body {
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--mid);
+      max-width: 36ch;
+    }
+
+    .concept-img-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+    }
+
+    .concept-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      display: block;
+    }
+
+    .img-tag {
+      position: absolute;
+      bottom: 1.75rem;
+      left: 2rem;
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: rgba(240,235,227,0.6);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ─── SPECIMENS ─── */
+    .specimens {
+      background: var(--ink);
+    }
+
+    .specimens-header {
+      padding: 4.5rem 3.5rem 3.5rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .specimens-title {
+      font-size: clamp(2.5rem, 6vw, 7.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 0.9;
+    }
+
+    .specimens-meta {
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      color: var(--dim);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: right;
+      line-height: 2;
+    }
+
+    .specimen-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 220px 90px;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.25rem 3.5rem;
+      border-bottom: 1px solid var(--rule);
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .specimen-row:hover { background: rgba(240,235,227,0.03); }
+
+    .sp-num {
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+    }
+
+    .sp-name {
+      font-size: clamp(1rem, 2vw, 1.625rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .sp-sub {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: var(--dim);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 0.375rem;
+    }
+
+    .sp-spec {
+      font-family: var(--mono);
+      font-size: 0.5625rem;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+      line-height: 2;
+    }
+
+    .sp-price {
+      font-family: var(--mono);
+      font-size: 1.375rem;
+      font-weight: 700;
+      text-align: right;
+      letter-spacing: -0.02em;
+    }
+
+    .sp-price em {
+      display: block;
+      font-style: normal;
+      font-size: 0.5rem;
+      font-weight: 400;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* ─── PROCESS ─── */
+    .process {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .process-img {
+      position: relative;
+      overflow: hidden;
+      min-height: 600px;
+    }
+
+    .process-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.15) brightness(0.6);
+      display: block;
+    }
+
+    .process-copy {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 6rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .process-heading {
+      font-size: clamp(2.5rem, 4.5vw, 5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      margin-bottom: 3.5rem;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .step:first-of-type { border-top: 1px solid var(--rule-light); }
+
+    .step-n {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+      padding-top: 0.25rem;
+    }
+
+    .step-body h4 {
+      font-size: 0.9375rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-body p {
+      font-size: 0.8125rem;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+
+    /* ─── QUOTE PANEL ─── */
+    .quote-panel {
+      position: relative;
+      min-height: 60vh;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .quote-panel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) brightness(0.2) contrast(1.2);
+    }
+
+    .quote-content {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 3.5rem;
+      width: 100%;
+      border-top: 1px solid var(--rule);
+    }
+
+    .quote-ref {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: var(--dim);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .quote-text {
+      font-size: clamp(2rem, 5vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      max-width: 18ch;
+    }
+
+    /* ─── VISIT ─── */
+    .visit {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 5rem 3.5rem 6rem;
+    }
+
+    .visit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .visit-heading {
+      font-size: clamp(2.5rem, 7vw, 8rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      line-height: 0.85;
+    }
+
+    .visit-coords {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: var(--mid);
+      letter-spacing: 0.18em;
+      text-align: right;
+      line-height: 2.5;
+      text-transform: uppercase;
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid var(--rule-light);
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .visit-cell {
+      padding: 2.75rem 2.5rem;
+      border-right: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .vcell-label {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+    }
+
+    .vcell-val {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+    }
+
+    .vcell-val.mono {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      background: var(--ink);
+      border-radius: 50%;
+      margin-right: 0.6rem;
+      vertical-align: middle;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.25; }
+    }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: var(--ink);
+      padding: 2.5rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+    }
+
+    .footer-logo {
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: var(--dim);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .site-header { grid-template-columns: 1fr; justify-items: center; gap: 0.25rem; height: auto; padding: 0.75rem 1.5rem; }
+      .header-meta, .header-nav { display: none; }
+      .hero-body { grid-template-columns: 1fr; }
+      .hero-left { min-height: auto; border-right: none; padding: 3rem 1.5rem; }
+      .hero-right { height: 50vw; }
+      .concept { grid-template-columns: 1fr; }
+      .concept-spine { display: none; }
+      .concept-copy { padding: 3rem 1.5rem; border-right: none; }
+      .concept-img-wrap { min-height: 300px; }
+      .specimen-row { grid-template-columns: 40px 1fr 80px; }
+      .sp-spec { display: none; }
+      .process { grid-template-columns: 1fr; }
+      .process-img { min-height: 50vw; }
+      .process-copy { padding: 3rem 1.5rem; }
+      .visit-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar" aria-hidden="true">
+    <div class="status-scroll" id="statusBar">
+      <span>BREW LAB BKK</span><span class="dot"></span>
+      <span>SPECIALTY GRADE A</span><span class="dot"></span>
+      <span>EXTRACTION RATIO: 1:15</span><span class="dot"></span>
+      <span>TEMP: 93°C</span><span class="dot"></span>
+      <span>GRIND: MEDIUM–FINE</span><span class="dot"></span>
+      <span>TDS: 1.35%</span><span class="dot"></span>
+      <span>BREW TIME: 3:20</span><span class="dot"></span>
+      <span>ORIGIN: ETHIOPIA / KENYA / COLOMBIA</span><span class="dot"></span>
+      <span>STATUS: OPEN</span><span class="dot"></span>
+      <!-- duplicate for seamless loop -->
+      <span>BREW LAB BKK</span><span class="dot"></span>
+      <span>SPECIALTY GRADE A</span><span class="dot"></span>
+      <span>EXTRACTION RATIO: 1:15</span><span class="dot"></span>
+      <span>TEMP: 93°C</span><span class="dot"></span>
+      <span>GRIND: MEDIUM–FINE</span><span class="dot"></span>
+      <span>TDS: 1.35%</span><span class="dot"></span>
+      <span>BREW TIME: 3:20</span><span class="dot"></span>
+      <span>ORIGIN: ETHIOPIA / KENYA / COLOMBIA</span><span class="dot"></span>
+      <span>STATUS: OPEN</span><span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-meta">BKK · 13°45′N 100°31′E</div>
+    <a href="#" class="header-logo">Brew Lab</a>
+    <nav class="header-nav">
+      <a href="#specimens">Catalogue</a>
+      <a href="#process">Protocol</a>
+      <a href="#visit">Station</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-body">
+
+      <div class="hero-left">
+        <div class="hero-ref">
+          // SPECIMEN REF: BL-001<br>
+          // CLASS: SPECIALTY COFFEE<br>
+          // FIELD STATION: BANGKOK
+        </div>
+
+        <h1 class="hero-title">
+          <span class="t-brew">Brew</span>
+          <span class="t-lab">Lab</span>
+        </h1>
+
+        <div class="hero-foot">
+          <p class="hero-blurb">
+            // PRECISION-DRIVEN<br>
+            // MINIMALIST METHOD<br>
+            // EVERY CUP A FORMULA
+          </p>
+          <a href="#specimens" class="hero-btn">View Catalogue &rarr;</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img
+          src="https://picsum.photos/seed/darkcoffeelab/800/920"
+          alt="Brew Lab atmosphere"
+          loading="eager"
+        >
+        <div class="hero-overlay">
+          <div class="hero-coords">
+            LAT: 13°45′02″N<br>
+            LNG: 100°31′14″E<br>
+            ALT: 015M
+          </div>
+          <div class="hero-bignum" id="bigNum">000</div>
+        </div>
+        <div class="hero-scan-line"></div>
+      </div>
+
+    </div>
+
+    <!-- TICKER -->
+    <div class="ticker-strip" aria-hidden="true">
+      <div class="ticker-inner">
+        SINGLE ORIGIN &nbsp;·&nbsp; POUR OVER &nbsp;·&nbsp; COLD EXTRACTION &nbsp;·&nbsp; PRECISION ROAST &nbsp;·&nbsp; CLEAN CUP &nbsp;·&nbsp; BATCH BREW &nbsp;·&nbsp; ESPRESSO PROTOCOL &nbsp;·&nbsp; SEASONAL ROTATION &nbsp;·&nbsp; SPECIALTY GRADE &nbsp;·&nbsp; LABORATORY STANDARD &nbsp;&nbsp;&nbsp;
+        SINGLE ORIGIN &nbsp;·&nbsp; POUR OVER &nbsp;·&nbsp; COLD EXTRACTION &nbsp;·&nbsp; PRECISION ROAST &nbsp;·&nbsp; CLEAN CUP &nbsp;·&nbsp; BATCH BREW &nbsp;·&nbsp; ESPRESSO PROTOCOL &nbsp;·&nbsp; SEASONAL ROTATION &nbsp;·&nbsp; SPECIALTY GRADE &nbsp;·&nbsp; LABORATORY STANDARD &nbsp;&nbsp;&nbsp;
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="concept" id="concept">
+    <div class="concept-spine" aria-hidden="true">
+      <span class="spine-text">02 / PHILOSOPHY</span>
+    </div>
+
+    <div class="concept-copy reveal">
+      <div class="sec-label">SECTION 02 — BRAND MANIFESTO</div>
+      <h2 class="concept-heading">Coffee<br>Is<br>Science.</h2>
+      <p class="concept-body">
+        เราเชื่อว่ากาแฟที่ดีเริ่มต้นจากความเข้าใจ ไม่ใช่แค่ประสบการณ์
+        ทุกสูตร ทุกอุณหภูมิ ทุกอัตราส่วน คือการทดลองที่มีวัตถุประสงค์
+        ณ Brew Lab เราใช้วิธีคิดแบบนักวิทยาศาสตร์เพื่อสร้างประสบการณ์
+        ที่บริสุทธิ์ที่สุดในทุกแก้ว
+      </p>
+    </div>
+
+    <div class="concept-img-wrap">
+      <img
+        src="https://picsum.photos/seed/pouroverclose/600/750"
+        alt="Pour over detail"
+        loading="lazy"
+      >
+      <div class="img-tag">IMG_REF: BL-CONCEPT-001 / 35MM</div>
+    </div>
+  </section>
+
+  <!-- SPECIMENS (MENU) -->
+  <section class="specimens" id="specimens">
+    <div class="specimens-header reveal">
+      <h2 class="specimens-title">Catalogue<br>of Specimens</h2>
+      <div class="specimens-meta">
+        CURRENT ISSUE: SS–2024<br>
+        REF: BL–MENU–006<br>
+        UPDATED: 01.09.2024
+      </div>
+    </div>
+
+    <div class="specimen-row reveal">
+      <div class="sp-num">001</div>
+      <div>
+        <div class="sp-name">Ethiopia Yirgacheffe</div>
+        <div class="sp-sub">SINGLE ORIGIN · POUR OVER · WASHED</div>
+      </div>
+      <div class="sp-spec">
+        TEMP: 93°C &nbsp;/&nbsp; RATIO: 1:15<br>
+        NOTES: JASMINE / BERGAMOT / CITRUS
+      </div>
+      <div class="sp-price">฿120<em>per cup</em></div>
+    </div>
+
+    <div class="specimen-row reveal">
+      <div class="sp-num">002</div>
+      <div>
+        <div class="sp-name">Precision Espresso</div>
+        <div class="sp-sub">HOUSE BLEND · DOUBLE SHOT</div>
+      </div>
+      <div class="sp-spec">
+        TEMP: 92°C &nbsp;/&nbsp; RATIO: 1:2.5<br>
+        NOTES: DARK CHOC / CARAMEL / BODY
+      </div>
+      <div class="sp-price">฿90<em>per cup</em></div>
+    </div>
+
+    <div class="specimen-row reveal">
+      <div class="sp-num">003</div>
+      <div>
+        <div class="sp-name">Cold Brew 12H</div>
+        <div class="sp-sub">COLD EXTRACTION · SLOW DRIP</div>
+      </div>
+      <div class="sp-spec">
+        TEMP: 4°C &nbsp;/&nbsp; RATIO: 1:8<br>
+        NOTES: DARK CHERRY / TOBACCO / SMOOTH
+      </div>
+      <div class="sp-price">฿100<em>per cup</em></div>
+    </div>
+
+    <div class="specimen-row reveal">
+      <div class="sp-num">004</div>
+      <div>
+        <div class="sp-name">Cortado</div>
+        <div class="sp-sub">ESPRESSO + STEAMED MILK · 1:1</div>
+      </div>
+      <div class="sp-spec">
+        TEMP: 65°C &nbsp;/&nbsp; RATIO: 1:1<br>
+        NOTES: BALANCED / NUTTY / SWEET
+      </div>
+      <div class="sp-price">฿95<em>per cup</em></div>
+    </div>
+
+    <div class="specimen-row reveal">
+      <div class="sp-num">005</div>
+      <div>
+        <div class="sp-name">Kenya AA Filter</div>
+        <div class="sp-sub">SINGLE ORIGIN · BATCH BREW</div>
+      </div>
+      <div class="sp-spec">
+        TEMP: 95°C &nbsp;/&nbsp; RATIO: 1:16<br>
+        NOTES: BLACKCURRANT / TOMATO / BRIGHT
+      </div>
+      <div class="sp-price">฿115<em>per cup</em></div>
+    </div>
+
+    <div class="specimen-row reveal">
+      <div class="sp-num">006</div>
+      <div>
+        <div class="sp-name">Seasonal Special</div>
+        <div class="sp-sub">ROTATING ORIGIN · ASK BARISTA</div>
+      </div>
+      <div class="sp-spec">
+        SPEC: VARIABLE<br>
+        NOTES: UNDISCLOSED
+      </div>
+      <div class="sp-price">฿130<em>per cup</em></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="process-img">
+      <img
+        src="https://picsum.photos/seed/coffeegroundsbw/800/900"
+        alt="Coffee preparation"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="process-copy reveal">
+      <div class="sec-label">SECTION 04 — METHODOLOGY</div>
+      <h2 class="process-heading">The<br>Protocol</h2>
+
+      <div class="step">
+        <div class="step-n">01/</div>
+        <div class="step-body">
+          <h4>Source</h4>
+          <p>คัดเลือกเมล็ดกาแฟจากฟาร์มที่เราเชื่อใจ เกรด Specialty เท่านั้น ผ่านการประเมินโดยผู้เชี่ยวชาญ</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">02/</div>
+        <div class="step-body">
+          <h4>Measure</h4>
+          <p>ชั่ง วัด บันทึก ทุกตัวแปรถูกควบคุมด้วยความละเอียด ±0.1g ไม่มีการเดา</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">03/</div>
+        <div class="step-body">
+          <h4>Extract</h4>
+          <p>ดึงรสชาติที่ซ่อนอยู่ออกมาด้วยอุณหภูมิและแรงดันที่เหมาะสมกับแต่ละ origin</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">04/</div>
+        <div class="step-body">
+          <h4>Document</h4>
+          <p>บันทึกทุก batch เพื่อความสม่ำเสมอ วิทยาศาสตร์คือความสม่ำเสมอ ไม่ใช่โชค</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE PANEL -->
+  <section class="quote-panel">
+    <img
+      src="https://picsum.photos/seed/darkambient/1400/700"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+    >
+    <div class="quote-content reveal">
+      <div class="quote-ref">// FIELD NOTE: BL-N023 // CLASSIFICATION: INTERNAL</div>
+      <blockquote class="quote-text">
+        Not just a café.<br>A controlled<br>environment.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="visit-head reveal">
+      <h2 class="visit-heading">Field<br>Station</h2>
+      <div class="visit-coords">
+        COORDINATE: 13°45′02″N<br>
+        LONGITUDE: 100°31′14″E<br>
+        ELEVATION: 015M AMSL
+      </div>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-cell reveal">
+        <div class="vcell-label">// Location</div>
+        <div class="vcell-val">
+          Brew Lab BKK<br>
+          เจริญนคร ซอย 14<br>
+          กรุงเทพมหานคร 10600
+        </div>
+      </div>
+      <div class="visit-cell reveal">
+        <div class="vcell-label">// Operating Hours</div>
+        <div class="vcell-val mono">
+          MON–FRI<br>
+          07:00 — 18:00<br>
+          <br>
+          SAT–SUN<br>
+          08:00 — 19:00
+        </div>
+      </div>
+      <div class="visit-cell reveal">
+        <div class="vcell-label">// Contact</div>
+        <div class="vcell-val mono">
+          @brewlab.bkk<br>
+          lab@brewlab.co.th<br>
+          +66 (0)2 000 0000
+        </div>
+      </div>
+      <div class="visit-cell reveal">
+        <div class="vcell-label">// Current Status</div>
+        <div class="vcell-val">
+          <span class="status-dot" aria-hidden="true"></span>Now Open
+          <br><br>
+          <span style="font-family: var(--mono); font-size: 0.625rem; color: var(--mid); font-weight: 400; letter-spacing: 0.1em;">
+            NEXT CLOSE: 18:00
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">Brew Lab</div>
+    <div class="footer-copy">&copy; 2024 BREW LAB BKK — ALL FORMULAE RESERVED</div>
+  </footer>
+
+  <script>
+    // Animated counter in hero
+    (function() {
+      const el = document.getElementById('bigNum');
+      const target = 847;
+      let current = 0;
+
+      function step() {
+        if (current < target) {
+          current += Math.ceil((target - current) / 18);
+          if (current > target) current = target;
+          el.textContent = String(current).padStart(3, '0');
+          requestAnimationFrame(step);
+        }
+      }
+
+      setTimeout(step, 600);
+    })();
+
+    // Scroll reveal
+    (function() {
+      const observer = new IntersectionObserver(
+        entries => entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        }),
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      const delays = [0, 80, 160, 240, 320, 400];
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        el.style.transitionDelay = (delays[i % delays.length]) + 'ms';
+        observer.observe(el);
+      });
+    })();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Header shrinks on scroll (adds subtle separator reinforcement)
+    window.addEventListener('scroll', () => {
+      document.querySelector('.site-header').style.borderBottomColor =
+        window.scrollY > 10 ? 'rgba(240,235,227,0.18)' : 'rgba(240,235,227,0.12)';
+    }, { passive: true });
+  </script>
+</body>
+</html>
